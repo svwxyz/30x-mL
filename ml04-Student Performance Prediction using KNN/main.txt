@@ -1,0 +1,46 @@
+# %% [code] cell 0
+import pandas as pd
+
+df = pd.read_csv('data/data.csv')
+
+# %% [code] cell 1
+df.head()
+
+# %% [code] cell 2
+x = df.drop('Performance',axis=1)
+y = df['Performance']
+
+# %% [code] cell 3
+from sklearn.model_selection import train_test_split
+
+xtrain,xtest,ytrain,ytest = train_test_split(x,y,test_size=0.2,random_state=42)
+
+# %% [code] cell 4
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+xtrainScaled = scaler.fit_transform(xtrain)
+xtestScaled = scaler.transform(xtest)
+
+# %% [code] cell 5
+from sklearn.neighbors import KNeighborsClassifier
+
+knn = KNeighborsClassifier(n_neighbors=3)
+
+knn.fit(xtrainScaled,ytrain)
+
+# %% [code] cell 6
+ypred = knn.predict(xtestScaled)
+
+# %% [code] cell 7
+pd.DataFrame({"actually":ytest,"pred":ypred})
+
+# %% [code] cell 8
+from sklearn.metrics import classification_report
+
+print(classification_report(ytest,ypred))
+
+# %% [markdown] cell 9
+
+
